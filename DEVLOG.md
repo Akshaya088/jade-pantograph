@@ -55,3 +55,4 @@
 - **Milestone 16**: refactor(physics): optimize joint constraint solver for high-speed stability
 - **Milestone 17**: fix(kinematics): clamp maximum extension height to prevent arm hyperextension
 - **Milestone 18**: fix(collision): resolve carbon strip clipping at steep catenary gradients
+- **Milestone 19**: test(physics): add unit tests for raise/lower timing and ADD drop thresholds
