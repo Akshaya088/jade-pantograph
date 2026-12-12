@@ -30,3 +30,4 @@
 - **Milestone 10**: feat(safety): implement Auto Drop Device (ADD) pressure leak and emergency lowering
 - **Milestone 11**: feat(controls): add manual raise, lower, and emergency drop state machine
 - **Milestone 12**: feat(graphics): render articulated linkage arms, springs, and insulators
+- **Milestone 13**: feat(vfx): add electric arc spark particles during contact wire bounce
