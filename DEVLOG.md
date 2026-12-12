@@ -35,3 +35,4 @@
 - **Milestone 15**: feat(ui): build telemetry HUD for wire height, contact force, and air pressure
 - **Milestone 16**: refactor(physics): optimize joint constraint solver for high-speed stability
 - **Milestone 17**: fix(kinematics): clamp maximum extension height to prevent arm hyperextension
+- **Milestone 18**: fix(collision): resolve carbon strip clipping at steep catenary gradients
