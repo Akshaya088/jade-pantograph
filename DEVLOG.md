@@ -51,3 +51,4 @@
 - **Milestone 12**: feat(graphics): render articulated linkage arms, springs, and insulators
 - **Milestone 13**: feat(vfx): add electric arc spark particles during contact wire bounce
 - **Milestone 14**: feat(audio): integrate pneumatic hiss and electric arcing sound effects
+- **Milestone 15**: feat(ui): build telemetry HUD for wire height, contact force, and air pressure
