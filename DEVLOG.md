@@ -8,3 +8,4 @@
 - **Milestone 8**: feat(ohe): implement overhead catenary wire and stagger oscillation model
 - **Milestone 9**: feat(physics): detect contact loss and calculate dynamic contact force
 - **Milestone 10**: feat(safety): implement Auto Drop Device (ADD) pressure leak and emergency lowering
+- **Milestone 11**: feat(controls): add manual raise, lower, and emergency drop state machine
