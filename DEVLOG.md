@@ -21,3 +21,4 @@
 - **Milestone 1**: chore: initialize Jade Pantograph project structure and repository config
 - **Milestone 2**: feat(core): add basic simulation loop and fixed-timestep physics handler
 - **Milestone 3**: feat(model): define pantograph base frame, lower arm, and upper arm entities
+- **Milestone 4**: feat(kinematics): implement 2D forward kinematics for articulated arm linkage
