@@ -18,3 +18,4 @@
 - **Milestone 18**: fix(collision): resolve carbon strip clipping at steep catenary gradients
 - **Milestone 19**: test(physics): add unit tests for raise/lower timing and ADD drop thresholds
 - **Milestone 20**: docs: update README and DEVLOG with pantograph controls and architecture notes
+- **Milestone 1**: chore: initialize Jade Pantograph project structure and repository config
