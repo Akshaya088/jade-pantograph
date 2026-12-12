@@ -7,3 +7,4 @@
 - **Milestone 7**: feat(collector): add pantograph head and carbon contact strip geometry
 - **Milestone 8**: feat(ohe): implement overhead catenary wire and stagger oscillation model
 - **Milestone 9**: feat(physics): detect contact loss and calculate dynamic contact force
+- **Milestone 10**: feat(safety): implement Auto Drop Device (ADD) pressure leak and emergency lowering
