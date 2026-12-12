@@ -6,3 +6,4 @@
 - **Milestone 6**: feat(physics): model pneumatic air-bellow lift force and main spring tension
 - **Milestone 7**: feat(collector): add pantograph head and carbon contact strip geometry
 - **Milestone 8**: feat(ohe): implement overhead catenary wire and stagger oscillation model
+- **Milestone 9**: feat(physics): detect contact loss and calculate dynamic contact force
