@@ -1,0 +1,1 @@
+- **Milestone 1**: chore: initialize Jade Pantograph project structure and repository config

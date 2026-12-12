@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#07130f">
-    <meta name="description" content="Jade Pantograph — a quiet space for precision and discovery.">
+    <meta name="description" content="An educational 2D puzzle game featuring jade pantograph mechanisms, polarity-based bridge building, and five challenging imperial garden levels.">
     <title>JADE PANTOGRAPH</title>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./main.js"></script>
@@ -17,11 +17,235 @@
         <span class="edition">G0993 <i></i> FOUNDATION BUILD</span>
       </header>
 
-      <section class="game-frame" aria-label="Game initialization screen">
-        <canvas id="game-canvas" aria-label="Jade Pantograph initialization screen">
+      <section class="game-frame" aria-label="Jade Pantograph game">
+        <canvas id="game-canvas" tabindex="0" aria-label="Jade Pantograph game scene. Connect opposite-polarity jade blocks, then move pantograph Node A and trace the glowing wall blueprint points. Use A and D or arrow keys to move, Space, W, or Up to jump.">
           Your browser does not support HTML Canvas.
         </canvas>
+        <div id="interaction-tooltip" class="interaction-tooltip" role="tooltip" hidden></div>
+        <nav id="main-menu" class="menu-actions" aria-label="Main menu" hidden>
+          <button id="play-game" class="menu-button menu-button-primary" type="button">PLAY GAME <span aria-hidden="true">↗</span></button>
+          <button id="level-selection" class="menu-button" type="button">LEVEL SELECTION</button>
+          <button id="how-to-play" class="menu-button" type="button">HOW TO PLAY</button>
+          <button id="audio-settings-open" class="menu-button" type="button">SETTINGS</button>
+          <button id="exit-back" class="menu-button" type="button">EXIT / BACK</button>
+          <p id="menu-feedback" class="menu-feedback" role="status" hidden></p>
+        </nav>
+        <button id="menu-sound-toggle" class="menu-button menu-sound-toggle" type="button" aria-label="Toggle sound effects" aria-pressed="true" hidden>
+          SOUND: <span id="menu-sound-state">ON</span>
+        </button>
+        <section id="game-hud" class="game-hud" aria-label="Gameplay heads-up display" hidden>
+          <div class="hud-header">
+            <div class="hud-identity">
+              <span class="hud-mark" aria-hidden="true">JP</span>
+              <div class="hud-title-block">
+                <span class="hud-title">JADE PANTOGRAPH</span>
+                <strong id="hud-level">LEVEL 01</strong>
+                <span id="hud-scale" class="hud-scale">SCALE 2:1</span>
+              </div>
+            </div>
+            <div class="hud-score">
+              <span class="hud-caption">SCORE</span>
+              <strong id="hud-score">0</strong>
+              <span class="score-divider">/</span>
+              <strong id="hud-target">500</strong>
+              <span class="target-caption">TARGET</span>
+            </div>
+            <div class="hud-stats">
+              <div class="hud-stat">
+                <span class="hud-caption">TIME</span>
+                <strong id="hud-time">NO TIMER</strong>
+              </div>
+              <div class="hud-stat hud-energy">
+                <span class="hud-caption">ENERGY <b id="hud-energy-value">100%</b></span>
+                <span id="hud-energybar" class="energy-track" role="progressbar" aria-label="Player energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="hud-progress">
+            <div class="progress-labels">
+              <span id="hud-objective">SCORE PROGRESS</span>
+              <span id="hud-completed">OBJECTIVES 0/1 · BRIDGES 0/1</span>
+              <span id="hud-progress-text">0 / 500  ·  0%</span>
+            </div>
+            <span id="hud-score-feedback" class="score-feedback" aria-live="polite"></span>
+            <div id="hud-counterweight" class="counterweight-indicator" role="status" aria-live="polite" hidden></div>
+            <div id="hud-progressbar" class="progress-track" role="progressbar" aria-label="Score progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="hud-progress-fill" class="progress-fill"></span>
+              <span class="progress-glint" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+        <section id="pause-panel" class="pause-panel" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+          <div class="pause-card">
+            <p class="panel-kicker">GARDEN ARCHIVE</p>
+            <h2 id="pause-title">PAUSED</h2>
+            <p class="pause-copy">Your garden, timer, and puzzle progress are safely paused.</p>
+            <div class="pause-audio-controls" aria-label="Audio settings">
+              <button id="pause-music-toggle" class="menu-button" type="button" aria-pressed="true">MUSIC: <span id="pause-music-state">ON</span></button>
+              <button id="pause-sound-toggle" class="menu-button" type="button" aria-pressed="true">SOUND EFFECTS: <span id="pause-sound-state">ON</span></button>
+            </div>
+            <div class="pause-actions">
+              <button id="resume-game" class="menu-button menu-button-primary" type="button">RESUME</button>
+              <button id="restart-game" class="menu-button" type="button">RESTART LEVEL</button>
+              <button id="pause-main-menu" class="menu-button" type="button">MAIN MENU</button>
+            </div>
+          </div>
+        </section>
+        <section id="tutorial-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="tutorial-title" hidden>
+          <div class="game-overlay-card tutorial-card">
+            <p class="panel-kicker">LEVEL 01 · JADE GARDEN</p>
+            <h2 id="tutorial-title">A Garden in Balance</h2>
+            <p class="overlay-copy">Restore the garden by matching jade and tracing its miniature design.</p>
+            <ol class="tutorial-steps">
+              <li><strong>Move the explorer:</strong> use A/D or the arrow keys; jump with Space, W, Up, or Jump.</li>
+              <li><strong>Move the pantograph:</strong> drag Node A and watch Node B follow at the displayed ratio.</li>
+              <li><strong>Use Pull:</strong> select Pull, then hold and drag Node A to operate the linkage.</li>
+              <li><strong>Connect the jade:</strong> drag one emerald (+) and one blue (−) block to Node B.</li>
+              <li><strong>Trace the blueprint:</strong> guide Node B to each highlighted wall point and click to place it.</li>
+              <li><strong>Reach 500 points:</strong> complete valid connections and accurate blueprint objectives.</li>
+            </ol>
+            <button id="dismiss-tutorial" class="menu-button menu-button-primary" type="button">ENTER JADE GARDEN <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section id="level-complete-panel" class="game-overlay completion-overlay" role="status" aria-live="assertive" aria-labelledby="completion-title" hidden>
+          <div class="game-overlay-card completion-card">
+            <p class="panel-kicker">THE GARDEN RESTORED</p>
+            <h2 id="completion-title">LEVEL COMPLETED!</h2>
+            <p id="completion-level-name" class="completion-level-name">JADE GARDEN</p>
+            <p class="completion-score-line">LEVEL SCORE <strong id="completion-score">500</strong> / <span id="completion-target">500</span></p>
+            <p id="completion-objectives" class="completion-details">OBJECTIVES COMPLETED · BLUEPRINTS 1/1 · BRIDGES 1/1</p>
+            <p class="completion-score-line cumulative-score-line">CUMULATIVE SCORE <strong id="completion-cumulative">500</strong></p>
+            <p id="completion-message" class="overlay-copy">Crystal Courtyard is opening…</p>
+          </div>
+        </section>
+        <section id="level-two-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="level-two-title" hidden>
+          <div class="game-overlay-card level-two-card">
+            <p class="panel-kicker">NEW COURTYARD UNLOCKED</p>
+            <h2 id="level-two-title">LEVEL 2 – CRYSTAL COURTYARD</h2>
+            <p class="overlay-copy">Jade Garden is complete. Pair blocks at both bridge stations, then trace three crystal designs with the 3:1 linkage.</p>
+            <button id="level-two-start" class="menu-button menu-button-primary" type="button">ENTER CRYSTAL COURTYARD <span aria-hidden="true">↗</span></button>
+            <button id="level-two-return" class="menu-button menu-button-primary" type="button">RETURN TO GARDEN MENU <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section id="level-three-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="level-three-title" hidden>
+          <div class="game-overlay-card level-two-card">
+            <p class="panel-kicker">NEW TERRACE UNLOCKED</p>
+            <h2 id="level-three-title">LEVEL 3 – IMPERIAL TERRACE</h2>
+            <p class="overlay-copy">Climb the moving jade platforms, connect two polarity bridges, and trace all three imperial blueprints before the 5-minute timer expires.</p>
+            <button id="level-three-start" class="menu-button menu-button-primary" type="button">ENTER IMPERIAL TERRACE <span aria-hidden="true">↗</span></button>
+            <button id="level-three-return" class="menu-button menu-button-primary" type="button">RETURN TO GARDEN MENU <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section id="level-failed-panel" class="game-overlay failure-overlay" role="dialog" aria-modal="true" aria-labelledby="level-failed-title" hidden>
+          <div class="game-overlay-card level-two-card failure-card">
+            <p class="panel-kicker">TIME EXPIRED</p>
+            <h2 id="level-failed-title">LEVEL FAILED!</h2>
+            <p id="level-failed-level-name" class="failure-level-name">IMPERIAL TERRACE</p>
+            <p id="level-failed-copy" class="overlay-copy">The hall remains unfinished. Retry to restart its timer, score, and puzzle progress.</p>
+            <p class="failure-score-line">CURRENT SCORE <strong id="level-failed-score">0</strong></p>
+            <button id="level-failed-retry" class="menu-button menu-button-primary" type="button">RETRY LEVEL</button>
+            <button id="level-failed-menu" class="menu-button" type="button">MAIN MENU</button>
+          </div>
+        </section>
+        <section id="level-four-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="level-four-title" hidden>
+          <div class="game-overlay-card level-two-card">
+            <p class="panel-kicker">CRACKING STONE HALL</p>
+            <h2 id="level-four-title">LEVEL 4 – CRACKING STONE HALL</h2>
+            <p class="overlay-copy">Imperial Terrace is complete. Watch the counterweights, wait for their warning cycles, and trace three blueprints with the 4:1 pantograph before time expires.</p>
+            <button id="level-four-start" class="menu-button menu-button-primary" type="button">ENTER CRACKING STONE HALL <span aria-hidden="true">↗</span></button>
+            <button id="level-four-menu" class="menu-button menu-button-primary" type="button">RETURN TO GARDEN MENU</button>
+          </div>
+        </section>
+        <section id="level-five-panel" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="level-five-title" hidden>
+          <div class="game-overlay-card level-two-card">
+            <p class="panel-kicker">FINAL TERRACE UNLOCKED</p>
+            <h2 id="level-five-title">LEVEL 5 – JADE PANTOGRAPH FINALE</h2>
+            <p class="overlay-copy">Cracking Stone Hall is complete. Operate the four-node pantograph, connect the palace seals, and complete four imperial blueprints to master the Jade Pantograph.</p>
+            <button id="level-five-start" class="menu-button menu-button-primary" type="button">BEGIN THE FINALE <span aria-hidden="true">↗</span></button>
+            <button id="level-five-menu" class="menu-button menu-button-primary" type="button">RETURN TO GARDEN MENU</button>
+          </div>
+        </section>
+        <section id="final-victory-panel" class="game-overlay completion-overlay finale-overlay" role="dialog" aria-modal="true" aria-labelledby="final-victory-title" hidden>
+          <div class="game-overlay-card completion-card finale-card">
+            <p class="panel-kicker">THE IMPERIAL PALACE RESTORED</p>
+            <h2 id="final-victory-title">JADE PANTOGRAPH MASTERED!</h2>
+            <p class="finale-all-levels">ALL 5 LEVELS COMPLETED!</p>
+            <ol id="final-completed-levels" class="finale-level-list" aria-label="Completed levels"></ol>
+            <p class="completion-score-line">FINAL LEVEL SCORE <strong id="final-level-score">3,000</strong> / <span id="final-level-target">3,000</span></p>
+            <p class="completion-score-line">CUMULATIVE SCORE <strong id="final-cumulative-score">0</strong></p>
+            <p class="overlay-copy">The imperial jade palace shines in perfect balance.</p>
+            <button id="final-replay" class="menu-button menu-button-primary" type="button">REPLAY GAME <span aria-hidden="true">↻</span></button>
+            <button id="final-main-menu" class="menu-button" type="button">MAIN MENU</button>
+          </div>
+        </section>
+        <section id="menu-panel" class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+          <div class="menu-panel-card">
+            <header class="panel-header">
+              <div>
+                <p id="panel-kicker" class="panel-kicker">GARDEN ARCHIVE</p>
+                <h2 id="panel-title">Level Selection</h2>
+              </div>
+              <button id="panel-back" class="menu-button panel-back" type="button">BACK TO MENU</button>
+            </header>
+            <div id="levels-panel" class="level-grid" hidden></div>
+            <section id="audio-panel" class="audio-panel" aria-label="Audio settings" hidden>
+              <p id="audio-support-note" class="audio-support-note">Original synthesized music and sound effects.</p>
+              <div class="audio-toggles">
+                <button id="music-toggle" class="menu-button" type="button" aria-pressed="true">MUSIC: <span id="music-state">ON</span></button>
+                <button id="sound-toggle" class="menu-button" type="button" aria-pressed="true">SOUND EFFECTS: <span id="sound-state">ON</span></button>
+              </div>
+              <label class="volume-control" for="master-volume">
+                <span>MASTER VOLUME <output id="master-volume-value" for="master-volume">70%</output></span>
+                <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.7">
+              </label>
+              <label class="volume-control" for="music-volume">
+                <span>MUSIC VOLUME <output id="music-volume-value" for="music-volume">32%</output></span>
+                <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.32">
+              </label>
+              <label class="volume-control" for="effects-volume">
+                <span>SOUND EFFECTS VOLUME <output id="effects-volume-value" for="effects-volume">55%</output></span>
+                <input id="effects-volume" type="range" min="0" max="1" step="0.01" value="0.55">
+              </label>
+            </section>
+            <div id="instructions-panel" class="instructions-panel" hidden>
+              <p class="instructions-lead">Scale the small into the magnificent.</p>
+              <p>Drag opposite-polarity jade blocks to a glowing pantograph or bridge connection point. Jade Garden targets 500 points, Crystal Courtyard 1,000, Imperial Terrace 1,500, Cracking Stone Hall 2,000, and the Jade Pantograph Finale 3,000.</p>
+              <p>Trace miniature designs on the giant wall. In Levels 2–4, move Node A so Node C reaches each highlighted point; in the finale, guide Node D. Level 4 requires two bridge seals and three blueprints within six minutes. Level 5 requires two palace seals for each of four blueprints within eight minutes.</p>
+              <ul>
+                <li><kbd>A</kbd> / <kbd>D</kbd> or left/right arrows move the explorer; hold <kbd>Shift</kbd> to run.</li>
+                <li><kbd>Space</kbd>, <kbd>W</kbd>, or Up jumps. Use the on-screen Jump control too.</li>
+                <li>Drag pantograph <kbd>Node A</kbd>; linked nodes follow at the displayed ratios. Level 2 adds Node C as its output; Level 5 adds Node D as the final output.</li>
+                <li>Drag a positive (+) and a negative (−) jade block to the same glowing connection station; matching polarities are rejected.</li>
+                <li>For each blueprint, connect the required fresh positive/negative pairs, then trace every glowing giant-wall point in order by moving Node A and clicking the linked output.</li>
+                <li>Use Pull to drag the linkage, Drag to move blocks or release Node A on a blueprint point, and double-tap one node or block for its resonance.</li>
+                <li>Pause freezes the game and its timer. Resume continues; Restart resets only the current level; Main Menu returns to the garden menu.</li>
+                <li>Click the explorer to select or drag them. Click and drag glowing jade relics to interact.</li>
+                <li>The Level 5 finale uses a four-node linkage, four blueprint objectives, four predictable counterweight paths, and an eight-minute timer. Complete its score target and all designs to open Replay and Main Menu options.</li>
+                <li><kbd>Escape</kbd> dismisses the tutorial or pauses/resumes gameplay; use the pause menu to return to the garden menu.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </section>
+
+      <nav id="game-controls" class="game-controls" aria-label="Gameplay controls" hidden>
+        <div class="primary-controls" aria-label="Game actions">
+          <button id="pause-button" class="game-control pause-button menu-button" type="button" aria-label="Pause game" title="Pause game">
+            <span class="control-icon" aria-hidden="true">Ⅱ</span><span>PAUSE</span>
+          </button>
+          <button id="jump-button" class="game-control jump-button menu-button" type="button" aria-label="Jump" title="Jump when grounded">
+            <span class="control-icon" aria-hidden="true">↑</span><span>JUMP</span>
+          </button>
+          <button id="restart-control" class="game-control menu-button" type="button" aria-label="Restart current level" title="Restart current level">
+            <span class="control-icon" aria-hidden="true">↻</span><span>RESTART</span>
+          </button>
+        </div>
+        <div class="tool-controls" aria-label="Interaction tools">
+          <button id="pull-button" class="game-control menu-button" type="button" aria-pressed="false" title="Select Pull tool; hold and drag Node A"><span class="control-icon" aria-hidden="true">↤</span><span>PULL</span></button>
+          <button id="double-tap-button" class="game-control menu-button" type="button" aria-pressed="true" title="Toggle double-tap resonance for the same node or block"><span class="control-icon" aria-hidden="true">••</span><span>DOUBLE TAP</span></button>
+          <button id="drag-button" class="game-control menu-button" type="button" aria-pressed="false" title="Select Drag tool; move blocks or trace with Node A"><span class="control-icon" aria-hidden="true">✥</span><span>DRAG</span></button>
+        </div>
+      </nav>
 
       <footer class="footer">
         <span>AN EXPERIMENT IN FORM &amp; MOTION</span>
