@@ -53,3 +53,4 @@
 - **Milestone 14**: feat(audio): integrate pneumatic hiss and electric arcing sound effects
 - **Milestone 15**: feat(ui): build telemetry HUD for wire height, contact force, and air pressure
 - **Milestone 16**: refactor(physics): optimize joint constraint solver for high-speed stability
+- **Milestone 17**: fix(kinematics): clamp maximum extension height to prevent arm hyperextension
