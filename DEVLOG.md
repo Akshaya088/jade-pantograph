@@ -1,1 +1,2 @@
 - **Milestone 1**: chore: initialize Jade Pantograph project structure and repository config
+- **Milestone 2**: feat(core): add basic simulation loop and fixed-timestep physics handler
