@@ -43,3 +43,4 @@
 - **Milestone 4**: feat(kinematics): implement 2D forward kinematics for articulated arm linkage
 - **Milestone 5**: feat(kinematics): add inverse kinematics solver to track overhead contact wire height
 - **Milestone 6**: feat(physics): model pneumatic air-bellow lift force and main spring tension
+- **Milestone 7**: feat(collector): add pantograph head and carbon contact strip geometry
